@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jesse Commodities</title>
+
+<style>
+:root {
+    --gold: #D6AD55;
+    --green: #22C55E;
+    --red: #EF4444;
+    --bg: #000;
+    --text: #fff;
+    --muted: #888;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #302817;
+}
+
+.header img {
+    width: 145px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    margin-top: 9px;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.description {
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.disclaimer {
+    margin-top: 9px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 2px 14px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status strong {
+    color: var(--gold);
+}
+
+.results {
+    border-top: 1px solid #292929;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 19px 15px;
+    border-bottom: 1px solid #292929;
+    font-size: 16px;
+    transition: background .2s;
+}
+
+.item:hover {
+    background: #111;
+}
+
+.name {
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.arrow {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.up {
+    color: var(--green);
+}
+
+.down {
+    color: var(--red);
+}
+
+.message {
+    padding: 35px 10px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 35px;
+    padding-top: 17px;
+    border-top: 1px solid #292929;
+    text-align: center;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 25px 16px;
+    }
+
+    .header img {
+        width: 125px;
+    }
+
+    h1 {
+        font-size: 37px;
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    .item {
+        padding: 18px 10px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <img src="jessepic.png" alt="Jesse Livermore">
+
+        <h1>JESSE</h1>
+
+        <div class="subtitle">Commodities Scanner</div>
+
+        <div class="description">
+            Interessanti movimenti su materie prime
+        </div>
+
+        <div class="disclaimer">
+            Nessun consiglio finanziario
+        </div>
+    </header>
+
+    <div class="status">
+        <span>Daily EMA20 Cross</span>
+        <strong id="count">0 SEGNALI</strong>
+    </div>
+
+    <main class="results" id="results">
+        <div class="message">Caricamento segnali...</div>
+    </main>
+
+    <footer class="footer">
+        JESSE-SCREENER · COPYRIGHT 2026
+    </footer>
+
+</div>
+
+<script>
+async function loadSignals() {
+    const results = document.getElementById("results");
+    const count = document.getElementById("count");
+
+    try {
+        const response = await fetch(
+            "commodities.json?t=" + Date.now()
+        );
+
+        if (!response.ok) {
+            throw new Error("JSON non disponibile");
+        }
+
+        const data = await response.json();
+
+        const commodities = data.commodities || [];
+
+        count.textContent =
+            commodities.length + " SEGNALI";
+
+        if (commodities.length === 0) {
+            results.innerHTML =
+                '<div class="message">Nessun nuovo cross EMA20.</div>';
+            return;
+        }
+
+        results.innerHTML = commodities.map(item => {
+            const isUp = item.direction === "up";
+
+            return `
+                <div class="item">
+                    <span class="name">${escapeHTML(item.name)}</span>
+                    <span class="arrow ${isUp ? "up" : "down"}">
+                        ${isUp ? "↑" : "↓"}
+                    </span>
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        results.innerHTML =
+            '<div class="message">Impossibile caricare i segnali.</div>';
+        count.textContent = "OFFLINE";
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+loadSignals();
+</script>
+
+</body>
+</html>
