@@ -1,18 +1,30 @@
 {
-  "updated": "2026-12-16T08:44:59.366950+00:00",
-  "total": 2,
+  "updated": "2026-12-17T00:24:48.369292+00:00",
+  "total": 4,
   "commodities": [
+    {
+      "name": "Mais",
+      "symbol": "ZC=F",
+      "direction": "down",
+      "price": 437.5
+    },
     {
       "name": "Grano",
       "symbol": "ZW=F",
       "direction": "down",
-      "price": 558.0
+      "price": 546.25
+    },
+    {
+      "name": "Caffe",
+      "symbol": "KC=F",
+      "direction": "down",
+      "price": 273.45
     },
     {
       "name": "Avena",
       "symbol": "ZO=F",
-      "direction": "up",
-      "price": 359.75
+      "direction": "down",
+      "price": 352.75
     }
   ]
 }
