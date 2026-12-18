@@ -1,30 +1,12 @@
 {
-  "updated": "2026-12-17T22:19:10.148411+00:00",
-  "total": 4,
+  "updated": "2026-12-18T22:14:16.965705+00:00",
+  "total": 1,
   "commodities": [
     {
       "name": "Palladio",
       "symbol": "PA=F",
       "direction": "up",
-      "price": 917.0
-    },
-    {
-      "name": "Mais",
-      "symbol": "ZC=F",
-      "direction": "up",
-      "price": 441.0
-    },
-    {
-      "name": "Soia",
-      "symbol": "ZS=F",
-      "direction": "up",
-      "price": 1257.5
-    },
-    {
-      "name": "Cacao",
-      "symbol": "CC=F",
-      "direction": "up",
-      "price": 5420.0
+      "price": 924.5
     }
   ]
 }
