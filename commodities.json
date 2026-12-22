@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-18T22:14:16.965705+00:00",
-  "total": 1,
+  "updated": "2026-12-22T00:52:21.705154+00:00",
+  "total": 2,
   "commodities": [
     {
       "name": "Palladio",
       "symbol": "PA=F",
       "direction": "up",
-      "price": 924.5
+      "price": 917.5
+    },
+    {
+      "name": "Avena",
+      "symbol": "ZO=F",
+      "direction": "up",
+      "price": 361.0
     }
   ]
 }
