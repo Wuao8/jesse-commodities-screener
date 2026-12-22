@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-22T00:52:21.705154+00:00",
+  "updated": "2026-12-22T23:23:46.076354+00:00",
   "total": 2,
   "commodities": [
     {
-      "name": "Palladio",
-      "symbol": "PA=F",
+      "name": "Petrolio WTI",
+      "symbol": "CL=F",
       "direction": "up",
-      "price": 917.5
+      "price": 84.32
     },
     {
       "name": "Avena",
       "symbol": "ZO=F",
-      "direction": "up",
-      "price": 361.0
+      "direction": "down",
+      "price": 355.5
     }
   ]
 }
