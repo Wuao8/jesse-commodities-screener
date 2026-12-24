@@ -1,48 +1,18 @@
 {
-  "updated": "2026-12-23T23:19:22.596525+00:00",
-  "total": 7,
+  "updated": "2026-12-24T23:07:30.797195+00:00",
+  "total": 2,
   "commodities": [
-    {
-      "name": "Platino",
-      "symbol": "PL=F",
-      "direction": "up",
-      "price": 1347.4
-    },
     {
       "name": "Palladio",
       "symbol": "PA=F",
       "direction": "up",
-      "price": 923.0
+      "price": 929.6
     },
     {
       "name": "Rame",
       "symbol": "HG=F",
       "direction": "up",
-      "price": 5.4995
-    },
-    {
-      "name": "Petrolio WTI",
-      "symbol": "CL=F",
-      "direction": "down",
-      "price": 81.2
-    },
-    {
-      "name": "Brent",
-      "symbol": "BZ=F",
-      "direction": "down",
-      "price": 88.28
-    },
-    {
-      "name": "Caffe",
-      "symbol": "KC=F",
-      "direction": "up",
-      "price": 293.8
-    },
-    {
-      "name": "Avena",
-      "symbol": "ZO=F",
-      "direction": "up",
-      "price": 359.5
+      "price": 5.5135
     }
   ]
 }
