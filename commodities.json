@@ -1,12 +1,30 @@
 {
-  "updated": "2026-12-25T23:05:11.829560+00:00",
-  "total": 1,
+  "updated": "2026-12-29T02:00:42.191368+00:00",
+  "total": 4,
   "commodities": [
     {
-      "name": "Palladio",
-      "symbol": "PA=F",
-      "direction": "up",
-      "price": 920.6
+      "name": "Mais",
+      "symbol": "ZC=F",
+      "direction": "down",
+      "price": 438.75
+    },
+    {
+      "name": "Soia",
+      "symbol": "ZS=F",
+      "direction": "down",
+      "price": 1254.5
+    },
+    {
+      "name": "Cotone",
+      "symbol": "CT=F",
+      "direction": "down",
+      "price": 84.19
+    },
+    {
+      "name": "Avena",
+      "symbol": "ZO=F",
+      "direction": "down",
+      "price": 354.0
     }
   ]
 }
