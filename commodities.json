@@ -1,36 +1,42 @@
 {
-  "updated": "2026-12-31T23:46:15.821828+00:00",
-  "total": 5,
+  "updated": "2027-01-01T23:54:22.834423+00:00",
+  "total": 6,
   "commodities": [
     {
       "name": "Palladio",
       "symbol": "PA=F",
       "direction": "up",
-      "price": 951.5
+      "price": 945.4
     },
     {
       "name": "Rame",
       "symbol": "HG=F",
       "direction": "up",
-      "price": 6.026
+      "price": 5.9815
+    },
+    {
+      "name": "Brent",
+      "symbol": "BZ=F",
+      "direction": "up",
+      "price": 90.33
     },
     {
       "name": "Mais",
       "symbol": "ZC=F",
       "direction": "down",
-      "price": 441.75
+      "price": 442.0
     },
     {
       "name": "Caffe",
       "symbol": "KC=F",
       "direction": "down",
-      "price": 281.45
+      "price": 282.0
     },
     {
       "name": "Avena",
       "symbol": "ZO=F",
       "direction": "up",
-      "price": 368.0
+      "price": 366.25
     }
   ]
 }
